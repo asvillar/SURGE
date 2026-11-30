@@ -38,6 +38,16 @@ pip install surge-ml
 
 Requires Python 3.10 to 3.13.
 
+From source — clone the repository and run it:
+
+```bash
+git clone https://github.com/asvillar/SURGE.git && cd SURGE
+python3 -m venv .venv && source .venv/bin/activate                     # needs Python 3.10 to 3.13
+pip install -e .                                                       # add ".[torch]" for the neural models
+surge version && surge models                                          # check the install
+python -m examples.quickstart --dataset diabetes --model rf --infer    # 5 s smoke run -> runs/diabetes_rf/
+```
+
 ## Quickstart
 
 Your own table, three commands:
@@ -65,6 +75,10 @@ surge report --out leaderboard.html                         # self-contained HTM
 Every run writes `metrics.json`, trained models, scalers, per-split
 predictions and model cards to `runs/<tag>/`; `surge models` lists the
 registered adapters.
+
+![SURGE mission control for a 200-trial Optuna campaign on QLKNN transport: per-trial validation curves, search convergence with the best trial starred, run summary, best-trial training curves and parameter sensitivity](https://raw.githubusercontent.com/asvillar/SURGE/v0.1.0/docs/assets/readme/mission_control.png)
+
+`surge viz runs/<tag>` draws this mission-control dashboard for any run with a search, next to the parity, convergence and training-curve figures.
 
 ## Benchmarks
 
